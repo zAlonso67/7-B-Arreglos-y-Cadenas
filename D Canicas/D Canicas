@@ -2,19 +2,23 @@
 using namespace std;
 
 int main() {
-    int vasos, canicas;
-    cin >> vasos >> canicas;
+    int cantidadVasos, cantidadCanicas;
+    cin >> cantidadVasos >> cantidadCanicas;
 
-    int cantidad[1000001] = {0};
+    int canicasPorVaso[1000001] = {0};
 
-    for (int i = 0; i < canicas; i++) {
-        int vaso;
-        cin >> vaso;
-        cantidad[vaso]++;
+    for (int i = 0; i < cantidadCanicas; i++) {
+        int vasoDestino;
+        cin >> vasoDestino;
+
+        if (vasoDestino >= 1 &&
+            vasoDestino <= cantidadVasos) {
+            canicasPorVaso[vasoDestino]++;
+        }
     }
 
-    for (int i = 1; i <= vasos; i++) {
-        cout << cantidad[i] << endl;
+    for (int vaso = 1; vaso <= cantidadVasos; vaso++) {
+        cout << canicasPorVaso[vaso] << endl;
     }
 
     return 0;
