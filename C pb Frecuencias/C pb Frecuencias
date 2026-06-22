@@ -2,19 +2,29 @@
 using namespace std;
 
 int main() {
-    int P, n;
-    cin >> P >> n;
+    int cantidadProfesores, cantidadAlumnos;
+    cin >> cantidadProfesores >> cantidadAlumnos;
 
-    int frecuencia[101] = {0};
+    int frecuenciaProfesores[101] = {0};
 
-    for (int i = 0; i < n; i++) {
-        int F;
-        cin >> F;
-        frecuencia[F]++;
+    for (int i = 0; i < cantidadAlumnos; i++) {
+        int profesorFavorito;
+        cin >> profesorFavorito;
+
+        if (profesorFavorito >= 1 &&
+            profesorFavorito <= cantidadProfesores) {
+            frecuenciaProfesores[profesorFavorito]++;
+        }
     }
 
-    for (int i = 1; i <= P; i++) {
-        cout << i << "-" << frecuencia[i] << endl;
+    for (int profesor = 1;
+         profesor <= cantidadProfesores;
+         profesor++) {
+
+        cout << profesor
+             << "-"
+             << frecuenciaProfesores[profesor]
+             << endl;
     }
 
     return 0;
