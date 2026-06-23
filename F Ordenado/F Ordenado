@@ -1,0 +1,46 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+bool esLetra(char c) {
+    return c >= 'a' && c <= 'z';
+}
+
+int main() {
+    string linea;
+    getline(cin, linea);
+
+    char letras[100];
+    int n = 0;
+
+    for(int i = 0; i < linea.length(); i++) {
+        if(esLetra(linea[i])) {
+            letras[n] = linea[i];
+            n++;
+        }
+    }
+
+    for(int i = 0; i < n - 1; i++) {
+        for(int j = 0; j < n - 1 - i; j++) {
+            if(letras[j] > letras[j + 1]) {
+                char aux = letras[j];
+                letras[j] = letras[j + 1];
+                letras[j + 1] = aux;
+            }
+        }
+    }
+
+    int pos = 0;
+
+    for(int i = 0; i < linea.length(); i++) {
+        if(esLetra(linea[i])) {
+            cout << letras[pos];
+            pos++;
+        }
+        else {
+            cout << linea[i];
+        }
+    }
+
+    return 0;
+}
